@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.env/
+
+# Model files
+*.pt
+*.pth
+
+# Logs and outputs
+logs/
+results/
+plots/
+
+# OS / Editor files
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,32 @@
+env:
+  n_products: 2
+  n_warehouses: 3
+  demand_history: 7    # days of demand history in state
+  max_factory_capacity: 1000
+  max_warehouse_capacity: 500
+  timestep_per_year: 365
+  seed: 42
+
+training:
+  total_steps: 200000          # total environment steps (can increase)
+  start_steps: 10000           # random actions to populate buffer
+  batch_size: 256
+  gamma: 0.99
+  tau: 0.005                   # polyak averaging
+  policy_noise: 0.2
+  noise_clip: 0.5
+  policy_delay: 2
+  actor_lr: 1e-3
+  critic_lr: 1e-3
+
+rewards:
+  price_per_product: [30.0, 22.0]
+  production_cost_per_unit: [1.5, 1.2]
+  holding_cost_per_unit: [0.05, 0.04]
+  transport_cost_per_unit_per_km: 0.001
+  stockout_penalty_per_unit: 0.5
+
+logging:
+  save_freq_steps: 20000
+  model_dir: ./models
+  results_dir: ./results
